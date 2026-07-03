@@ -637,15 +637,17 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   display: flex; flex-direction: column; overflow: hidden;
   opacity: 0; transform: translateY(24px) scale(0.98);
 }
-/* biến thể hẹp — modal QR Zalo (đặt SAU rule gốc để thắng cascade) */
-.lightbox__panel--narrow {
+/* biến thể hẹp — modal QR Zalo
+   double-class để thắng cả rule mobile `.lightbox__panel { inset: 2vh 2vw }` */
+.lightbox__panel.lightbox__panel--narrow {
   inset: auto;
   left: 50%; top: 46%;
   translate: -50% -50%;
   width: min(420px, 92vw);
-  max-height: 82vh;
+  height: auto;
+  max-height: 80vh;
 }
-.lightbox__panel--narrow .lightbox__body { background: #fff; }
+.lightbox__panel--narrow .lightbox__body { background: #fff; flex: initial; }
 .lightbox__head {
   display: flex; align-items: center; justify-content: space-between; gap: 18px;
   padding: 18px 24px; border-bottom: 1px solid var(--line); flex-shrink: 0;
