@@ -53,15 +53,18 @@ function Rig({ children }) {
 }
 
 export default function Hero3D() {
+  const small = typeof window !== 'undefined' && window.innerWidth < 768;
   return (
     <Canvas
-      camera={{ position: [0, 1.7, 7.8], fov: 34 }}
+      camera={{ position: [0, 1.7, small ? 9.6 : 7.8], fov: 34 }}
       dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: true }}
     >
       <ambientLight intensity={1} />
       <Rig>
-        <Ring />
+        <group scale={small ? 0.82 : 1}>
+          <Ring />
+        </group>
       </Rig>
     </Canvas>
   );

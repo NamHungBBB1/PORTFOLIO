@@ -212,6 +212,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 .nav__logo {
   font-family: var(--font-mono); font-weight: 500; font-size: 0.95rem;
   letter-spacing: 0.02em;
+  padding: 12px 4px; /* vùng bấm ≥44px */
 }
 .nav__logo span { color: var(--accent); }
 .nav__status {
@@ -238,6 +239,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   display: inline-flex; align-items: center; gap: 6px;
   font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
   border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px;
+  min-height: 44px;
   transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
 .nav__kbd:hover { border-color: var(--line-strong); color: var(--text); background: rgba(255, 255, 255, 0.04); }
@@ -682,6 +684,14 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   .skill-row__group { display: none; }
 }
 @media (max-width: 768px) {
+  body { font-size: 16px; } /* mobile ≥16px — tránh iOS auto-zoom, dễ đọc */
+  .btn { padding: 14px 24px; } /* touch target ≥44px */
+  .lightbox__tab { padding: 13px 18px; }
+  [cmdk-item] { padding: 12px 10px; }
+  .lightbox__meta {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   .container { padding: 0 18px; }
   .nav__inner { padding: 0 18px; gap: 14px; }
   .nav__status { display: none; }
@@ -714,7 +724,12 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   .lightbox__panel { inset: 2vh 2vw calc(2vh + var(--statusbar-h)); }
   .lightbox__head, .lightbox__tabs { padding-left: 16px; padding-right: 16px; }
   .statusbar .hide-mobile { display: none; }
-  .hero__3d { height: 260px; }
+  .hero__3d { height: 290px; }
+  .hero { padding-bottom: 24px; }
+}
+/* phím tắt vô nghĩa trên thiết bị cảm ứng */
+@media (hover: none), (pointer: coarse) {
+  .hero__hint { display: none; }
 }
 
 /* ---------- Reduced motion ---------- */
