@@ -2,15 +2,44 @@
 
 export const PAGE_LABELS = ['Trang chủ', 'Danh mục', 'Chi tiết', 'Giỏ hàng'];
 
-/* Website đang chạy thật trên Vercel */
+/* Dự án chính — mỗi dự án là một cảnh cuộn riêng */
+export const MAIN = [
+  {
+    slug: 'kze',
+    title: 'Kidz Economy',
+    short: 'KZE',
+    role: 'Dự án đã support · làm trọn gói',
+    year: '2026',
+    tag: 'App giáo dục tài chính cho trẻ 8–14 tuổi',
+    desc: 'Trẻ làm việc nhà → nhận Kidz Coins → tiết kiệm, đổi thưởng. Support trọn gói cho nhóm: hệ thống phía sau, app điện thoại, website + trang quản trị, máy chủ, quy trình đưa bản mới lên và hồ sơ lên store.',
+    badges: ['Giải Xuất sắc EXE101', 'Trường tài trợ 50 triệu', 'Live trên App Store'],
+    links: [
+      { label: 'App Store', url: 'https://apps.apple.com/vn/app/id6791623819' },
+      { label: 'kidzeconomy.com.vn', url: 'https://kidzeconomy.com.vn' },
+    ],
+  },
+  {
+    slug: 'moco',
+    title: 'Moco',
+    short: 'Moco',
+    role: 'Dự án đã support · đang phát triển',
+    year: '2026 –',
+    tag: 'Nền tảng đặt lịch làm đẹp: nhiều tiệm + thợ tự do',
+    desc: 'Support trọn gói từ ý tưởng nói miệng tới sản phẩm: chốt nghiệp vụ, thiết kế hệ thống, thương hiệu (logo hộp phấn, linh vật thỏ pixel) và landing. Đang ở giai đoạn đầu: chốt thiết kế trước khi dựng phần lõi.',
+    badges: ['Đang phát triển · G0', 'Thương hiệu tự dựng', 'Landing đã chạy'],
+    links: [{ label: 'moco.com.vn', url: 'https://moco.com.vn' }],
+  },
+];
+
+/* Website đang chạy thật */
 export const LIVE = [
   {
     slug: 'mln',
     title: 'ĐỘC QUYỀN',
     url: 'https://mln-211.vercel.app/',
     tag: 'Kinh tế chính trị Mác–Lênin',
-    desc: 'Website thuyết trình tương tác — phong cách editorial/brutalist, typography đậm, cuộn kể chuyện theo từng chương. Thiết kế & phát triển toàn bộ, deploy trên Vercel.',
-    tags: ['HTML/CSS/JS', 'Editorial design', 'Vercel'],
+    desc: 'Website thuyết trình tương tác — phong cách editorial/brutalist, typography đậm, cuộn kể chuyện theo từng chương. Thiết kế và làm toàn bộ, đang chạy thật.',
+    tags: ['Editorial design', 'Cuộn kể chuyện'],
   },
   {
     slug: 'mln111',
@@ -82,45 +111,24 @@ export const PROJECTS = [
   },
 ];
 
-/* Ảnh dùng cho vòng 3D ở hero — chính sản phẩm thật */
-export const GALLERY_3D = [
-  'assets/projects/mln/thumb.webp',
-  'assets/projects/mln111/thumb.webp',
-  'assets/projects/ceofun/thumb.webp',
-  'assets/projects/khoi/thumb.webp',
-  'assets/projects/yara/thumb.webp',
-  'assets/projects/trau/thumb.webp',
-];
-
 /* Báo cáo phân tích dữ liệu — biểu đồ trích từ báo cáo Word */
 export const DOCS = [
   {
     slug: 'doc-shoppers',
     title: 'Hành vi mua sắm online',
     note: 'Ma trận tương quan các đặc trưng số',
-    meta: 'Python · pandas · matplotlib — trích từ báo cáo Word',
+    meta: 'Trích từ báo cáo phân tích',
   },
   {
     slug: 'doc-mobile',
     title: 'Phân khúc giá điện thoại',
     note: 'Violin plot — phân bố RAM theo bậc giá',
-    meta: 'Python · seaborn — trích từ báo cáo Word',
+    meta: 'Trích từ báo cáo phân tích',
   },
   {
     slug: 'doc-health',
     title: 'Dự đoán rủi ro sức khỏe',
     note: 'Confusion matrix — Random Forest',
-    meta: 'Python · scikit-learn — trích từ báo cáo Word',
+    meta: 'Trích từ báo cáo phân tích',
   },
-];
-
-export const SKILLS = [
-  { name: 'Photoshop', note: 'Thiết kế UI hoàn chỉnh từ wireframe đến pixel cuối', group: 'Thiết kế' },
-  { name: 'Figma', note: 'Prototype, component, design system', group: 'Thiết kế' },
-  { name: 'UI / UX', note: 'Bố cục, phân cấp thị giác, màu & typography', group: 'Thiết kế' },
-  { name: 'HTML / CSS', note: 'Semantic, animation, layout hiện đại', group: 'Phát triển' },
-  { name: 'JavaScript', note: 'Tương tác, hiệu ứng cuộn, DOM', group: 'Phát triển' },
-  { name: 'React', note: 'Component, hooks — chính website này viết bằng React', group: 'Phát triển' },
-  { name: 'Responsive', note: 'Mobile-first, mọi kích thước màn hình', group: 'Phát triển' },
-  { name: 'Deploy', note: 'Vercel, Git, đưa sản phẩm chạy thật', group: 'Phát triển' },
 ];

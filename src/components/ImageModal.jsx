@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { animate } from 'animejs';
+import { gsap } from '../gsap.js';
 import { prefersReduced } from '../motion.js';
 
 /* Overlay xem 1 ảnh — dùng cho QR Zalo & báo cáo Word */
@@ -11,11 +11,8 @@ export default function ImageModal({ title, meta, src, narrow, onClose }) {
     document.body.style.overflow = 'hidden';
     window.lenis?.stop();
     if (!prefersReduced) {
-      animate(backdropRef.current, { opacity: [0, 1], duration: 240, ease: 'outQuad' });
-      animate(panelRef.current, {
-        opacity: [0, 1], translateY: [20, 0], scale: [0.98, 1],
-        duration: 340, ease: 'outQuart',
-      });
+      gsap.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.24, ease: 'power1.out' });
+      gsap.fromTo(panelRef.current, { opacity: 0, y: 20, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out' });
     } else {
       backdropRef.current.style.opacity = 1;
       panelRef.current.style.opacity = 1;

@@ -6,7 +6,6 @@ const EMAIL = 'vunamhung1998@gmail.com';
 
 const NAV = [
   { id: '#gioi-thieu', label: 'Giới thiệu' },
-  { id: '#ky-nang', label: 'Kỹ năng' },
   { id: '#du-an', label: 'Dự án' },
   { id: '#lien-he', label: 'Liên hệ' },
 ];

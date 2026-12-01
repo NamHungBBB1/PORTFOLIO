@@ -1,5 +1,10 @@
-import { useRef, useState } from 'react';
+import { Suspense, lazy, useRef, useState } from 'react';
+import { gsap, useGSAP } from '../gsap.js';
+import { prefersReduced } from '../motion.js';
+
 import ImageModal from './ImageModal.jsx';
+
+const ClawdVoxel = lazy(() => import('./three/ClawdVoxel.jsx'));
 
 const EMAIL = 'vunamhung1998@gmail.com';
 
@@ -7,6 +12,17 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const timerRef = useRef(null);
+  const rootRef = useRef(null);
+  const clawd = useRef({ assemble: prefersReduced ? 1 : 0, scroll: 0 });
+
+  // Clawd ráp lại khi khách cuộn tới cuối trang
+  useGSAP(() => {
+    if (prefersReduced) return;
+    gsap.to(clawd.current, {
+      assemble: 1, duration: 2, ease: 'expo.inOut',
+      scrollTrigger: { trigger: rootRef.current, start: 'top 70%', toggleActions: 'play none none reverse' },
+    });
+  }, { scope: rootRef });
 
   const copy = async () => {
     try {
@@ -20,12 +36,17 @@ export default function Contact() {
   };
 
   return (
-    <section className="section contact" id="lien-he">
+    <section className="section contact" id="lien-he" ref={rootRef}>
       <div className="container">
         <div className="section__head">
-          <span className="section__index">004</span>
+          <span className="section__index">003</span>
           <h2 className="section__title">Liên hệ</h2>
           <span className="section__note mono">phản hồi trong 24h</span>
+        </div>
+        <div className="contact__clawd" aria-hidden="true">
+          <Suspense fallback={null}>
+            <ClawdVoxel progress={clawd} wave />
+          </Suspense>
         </div>
         <h3 className="contact__title">
           <span data-scramble>Có ý tưởng?</span>{' '}
@@ -46,8 +67,8 @@ export default function Contact() {
         <footer className="footer">
           <div className="footer__inner">
             <span>© 2026 Vũ Nam Hưng</span>
-            <span>React · Three.js · anime.js v4 · Lenis · cmdk · shiki — không dùng template</span>
-            <span>Xây cùng Claude Code ✦</span>
+            <span>Tự dựng từng chi tiết, không dùng template</span>
+            <span>Làm cùng AI ✦</span>
           </div>
         </footer>
       </div>

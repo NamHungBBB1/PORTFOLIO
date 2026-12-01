@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { prefersReduced } from '../motion.js';
-import CodeBlock from './CodeBlock.jsx';
 
 function Stat({ value, suffix, label }) {
   const numRef = useRef(null);
@@ -48,25 +47,23 @@ export default function About() {
         <div className="about__grid">
           <div className="about__text">
             <p className="about__lead" data-reveal>
-              Xin chào — mình là <strong>Vũ Nam Hưng</strong>. Mình thích thứ giao diện
-              <span className="hl"> đẹp một cách có chủ đích</span>: rõ ràng, chính xác, dùng được.
+              Xin chào, mình là <strong>Vũ Nam Hưng</strong>, sinh viên Kỹ thuật phần mềm năm cuối.
+              Mình nhận làm <span className="hl">trọn một sản phẩm</span>: nghiệp vụ, hệ thống, app, web, tới lúc chạy thật.
             </p>
             <p data-reveal>
-              Xuất phát từ thiết kế đồ hoạ với Photoshop — dựng hoàn chỉnh hệ thống giao diện
-              e-commerce từ trang chủ đến giỏ hàng — mình tiến sang front-end để tự tay đưa
-              những bản thiết kế đó lên trình duyệt.
+              Các dự án đã support: Kidz Economy (giải Xuất sắc, đã lên App Store) và Moco (đang phát triển).
+              Mỗi dự án mình làm hết từ đầu tới cuối, không bỏ dở giữa chừng.
             </p>
             <p data-reveal>
-              Chính website này là một ví dụ: React + Three.js + anime.js v4 + Lenis + cmdk,
-              không template, không page builder.
+              Mình làm cùng AI như một đội: AI làm phần lặp lại, mình giữ thiết kế,
+              nghiệp vụ và kiểm từng thứ trước khi bàn giao.
             </p>
-            <div className="about__stats">
-              <Stat value={9} suffix="+" label="Dự án hoàn thành" />
-              <Stat value={30} suffix="+" label="Trang giao diện" />
-              <Stat value={2} suffix="" label="Website đang chạy thật" />
-            </div>
           </div>
-          <CodeBlock />
+          <div className="about__stats">
+            <Stat value={1} suffix="" label="App live trên App Store" />
+            <Stat value={4} suffix="" label="Website đang chạy" />
+            <Stat value={2} suffix="" label="Dự án đã support trọn gói" />
+          </div>
         </div>
       </div>
     </section>

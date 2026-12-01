@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { animate } from 'animejs';
+import { gsap } from '../gsap.js';
 import { prefersReduced } from '../motion.js';
 import { PROJECTS, PAGE_LABELS } from '../data.js';
 
@@ -23,11 +23,8 @@ export default function Lightbox({ index, onClose }) {
     document.body.style.overflow = 'hidden';
     window.lenis?.stop();
     if (!prefersReduced) {
-      animate(backdropRef.current, { opacity: [0, 1], duration: 260, ease: 'outQuad' });
-      animate(panelRef.current, {
-        opacity: [0, 1], translateY: [24, 0], scale: [0.98, 1],
-        duration: 380, ease: 'outQuart',
-      });
+      gsap.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.26, ease: 'power1.out' });
+      gsap.fromTo(panelRef.current, { opacity: 0, y: 24, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'power3.out' });
     } else {
       backdropRef.current.style.opacity = 1;
       panelRef.current.style.opacity = 1;
@@ -48,12 +45,8 @@ export default function Lightbox({ index, onClose }) {
       onClose();
     };
     if (!prefersReduced && panelRef.current) {
-      animate(panelRef.current, {
-        opacity: 0, translateY: 16, scale: 0.985, duration: 210, ease: 'inQuad',
-      });
-      animate(backdropRef.current, {
-        opacity: 0, duration: 230, delay: 40, ease: 'linear', onComplete: done,
-      });
+      gsap.to(panelRef.current, { opacity: 0, y: 16, scale: 0.985, duration: 0.21, ease: 'power1.in' });
+      gsap.to(backdropRef.current, { opacity: 0, duration: 0.23, delay: 0.04, ease: 'none', onComplete: done });
     } else done();
   };
 
@@ -64,7 +57,7 @@ export default function Lightbox({ index, onClose }) {
       if (bodyRef.current) bodyRef.current.scrollTop = 0;
     };
     if (!prefersReduced && imgRef.current) {
-      animate(imgRef.current, { opacity: 0, duration: 150, ease: 'inQuad', onComplete: apply });
+      gsap.to(imgRef.current, { opacity: 0, duration: 0.15, ease: 'power1.in', onComplete: apply });
     } else apply();
   };
 

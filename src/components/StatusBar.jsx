@@ -39,9 +39,9 @@ export default function StatusBar() {
       <span className="statusbar__sep"></span>
       <span className="statusbar__item hide-mobile">vũ-nam-hưng/portfolio</span>
       <div className="statusbar__right">
-        <span className="statusbar__item hide-mobile"><i className="dot-ok"></i>React + Vite</span>
+        <span className="statusbar__item hide-mobile"><i className="dot-ok"></i>đang nhận dự án</span>
         <span className="statusbar__sep hide-mobile"></span>
-        <span className="statusbar__item">Hà Nội {time}</span>
+        <span className="statusbar__item">TP.HCM {time}</span>
         <span className="statusbar__sep"></span>
         <span className="statusbar__item">{String(pct).padStart(2, '0')}%</span>
         <span className="statusbar__sep hide-mobile"></span>

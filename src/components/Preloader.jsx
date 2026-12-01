@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReduced } from '../motion.js';
+import { MAIN, LIVE, PROJECTS, DOCS } from '../data.js';
 
 const LINES = [
   ['> khởi tạo giao diện', 'ok'],
-  ['> nạp dự án (08)', 'ok'],
+  [`> nạp dự án (${String(MAIN.length + LIVE.length + PROJECTS.length + DOCS.length).padStart(2, '0')})`, 'ok'],
   ['> xin chào._', ''],
 ];
 

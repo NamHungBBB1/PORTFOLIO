@@ -1,8 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { animate, onScroll } from 'animejs';
+import { lazy, useEffect, useRef, useState } from 'react';
+import { gsap, useGSAP } from '../gsap.js';
 import { prefersReduced } from '../motion.js';
-import { PROJECTS, LIVE, DOCS } from '../data.js';
+import { PROJECTS, LIVE, DOCS, MAIN } from '../data.js';
 import ImageModal from './ImageModal.jsx';
+import MainProject from './MainProject.jsx';
+
+const KzePhone = lazy(() => import('./three/KzePhone.jsx'));
+const MocoCompact = lazy(() => import('./three/MocoCompact.jsx'));
+const KZE_CAPTIONS = ['Nhà mình', 'Tổng quan phụ huynh', 'Duyệt nhiệm vụ', 'Giao nhiệm vụ', 'Trang chủ của bé', 'Hồ sơ của bé', 'Mục tiêu tiết kiệm', 'Nhà mình (bé)'];
 
 function Featured() {
   const live = LIVE[0];
@@ -26,19 +31,14 @@ function Featured() {
     return () => observer.disconnect();
   }, [live.url]);
 
-  /* Parallax nhẹ theo tiến độ cuộn — anime.js v4 onScroll (sync) */
-  useEffect(() => {
+  /* Parallax nhẹ theo tiến độ cuộn */
+  useGSAP(() => {
     if (prefersReduced) return;
-    let anim;
-    try {
-      anim = animate(frameRef.current.querySelector('.browser'), {
-        translateY: [34, -12],
-        ease: 'linear',
-        autoplay: onScroll({ target: frameRef.current, sync: true }),
-      });
-    } catch { /* bỏ qua nếu API khác kỳ vọng */ }
-    return () => anim?.revert?.();
-  }, []);
+    gsap.fromTo('.browser', { y: 34 }, {
+      y: -12, ease: 'none',
+      scrollTrigger: { trigger: frameRef.current, start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+  }, { scope: frameRef });
 
   return (
     <div className="featured" data-reveal>
@@ -57,7 +57,7 @@ function Featured() {
         <div className="browser">
           <div className="browser__bar">
             <span className="browser__dots"><i></i><i></i><i></i></span>
-            <span className="browser__url"><b>●</b> mln-211.vercel.app</span>
+            <span className="browser__url"><b>●</b> {live.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
           </div>
           <div className="browser__body">
             <div className={`browser__skeleton ${loaded ? 'is-hidden' : ''}`}>
@@ -113,10 +113,16 @@ export default function Projects({ onOpen }) {
     <section className="section projects" id="du-an">
       <div className="container">
         <div className="section__head">
-          <span className="section__index">003</span>
+          <span className="section__index">002</span>
           <h2 className="section__title">Dự án</h2>
-          <span className="section__note mono">02 live · 07 thiết kế · 03 báo cáo</span>
+          <span className="section__note mono">02 chính · 02 live · 07 thiết kế · 03 báo cáo</span>
         </div>
+      </div>
+
+      <MainProject project={MAIN[0]} index={0} Stage={KzePhone} captions={KZE_CAPTIONS} />
+      <MainProject project={MAIN[1]} index={1} Stage={MocoCompact} />
+
+      <div className="container projects__rest">
 
         <p className="projects__sub mono" data-reveal>
           ĐỒ ÁN / BTL ĐÃ SUPPORT — MLN · 02 WEBSITE ĐANG CHẠY THẬT
@@ -125,7 +131,7 @@ export default function Projects({ onOpen }) {
         <LiveCard />
 
         <p className="projects__sub mono" data-reveal>
-          THIẾT KẾ GIAO DIỆN WEB — PHOTOSHOP · MỖI BỘ 4 TRANG · BẤM ĐỂ XEM
+          THIẾT KẾ GIAO DIỆN WEB · MỖI BỘ 4 TRANG · BẤM ĐỂ XEM
         </p>
         <div className="projects__grid">
           {PROJECTS.map((p, i) => (
@@ -151,7 +157,7 @@ export default function Projects({ onOpen }) {
         </div>
 
         <p className="projects__sub mono projects__sub--gap" data-reveal>
-          BÁO CÁO PHÂN TÍCH DỮ LIỆU — PYTHON + WORD · BẤM ĐỂ XEM
+          BÁO CÁO PHÂN TÍCH DỮ LIỆU · BẤM ĐỂ XEM
         </p>
         <div className="docs__grid">
           {DOCS.map((d, i) => (

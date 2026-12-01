@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 
 const LINKS = [
   { href: '#gioi-thieu', label: 'Giới thiệu' },
-  { href: '#ky-nang', label: 'Kỹ năng' },
   { href: '#du-an', label: 'Dự án' },
   { href: '#lien-he', label: 'Liên hệ' },
 ];

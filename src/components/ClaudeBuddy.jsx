@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { animate } from 'animejs';
+import { gsap } from '../gsap.js';
 import { prefersReduced, isTouch } from '../motion.js';
 
 /* ═══════════ CLAWD — bạn thân pixel của trang ═══════════
@@ -110,7 +110,7 @@ export default function ClaudeBuddy({ hidden }) {
     if (prefersReduced) return;
     const el = rootRef.current;
     const inner = el.querySelector('.buddy__inner');
-    animate(inner, { scale: [0, 1], duration: 750, delay: 1600, ease: 'outElastic(1, .55)' });
+    gsap.fromTo(inner, { scale: 0 }, { scale: 1, duration: 0.75, delay: 1.6, ease: 'elastic.out(1, 0.55)' });
     setTimeout(() => {
       el.classList.add('is-wave');
       setTimeout(() => el.classList.remove('is-wave'), 1300);
@@ -165,11 +165,10 @@ export default function ClaudeBuddy({ hidden }) {
     const el = rootRef.current;
     setAsleep(false);
     if (!prefersReduced) {
-      animate(el.querySelector('.buddy__inner'), {
-        translateY: [0, -14, 0],
-        scaleX: [1, 0.86, 1.06, 1],
-        duration: 620,
-        ease: 'outQuad',
+      gsap.to(el.querySelector('.buddy__inner'), {
+        keyframes: { y: [0, -14, 0], scaleX: [1, 0.86, 1.06, 1] },
+        duration: 0.62,
+        ease: 'power1.out',
       });
       // 3 trái tim bay lên
       for (let i = 0; i < 3; i++) {
@@ -178,12 +177,12 @@ export default function ClaudeBuddy({ hidden }) {
         h.textContent = '♥';
         h.style.left = 8 + i * 14 + 'px';
         el.appendChild(h);
-        animate(h, {
-          translateY: [-4, -34 - Math.random() * 14],
-          translateX: [(i - 1) * 4, (i - 1) * 12],
-          opacity: [1, 0],
-          duration: 900 + i * 150,
-          ease: 'outQuad',
+        gsap.fromTo(h, { y: -4, x: (i - 1) * 4, opacity: 1 }, {
+          y: -34 - Math.random() * 14,
+          x: (i - 1) * 12,
+          opacity: 0,
+          duration: 0.9 + i * 0.15,
+          ease: 'power1.out',
           onComplete: () => h.remove(),
         });
       }
